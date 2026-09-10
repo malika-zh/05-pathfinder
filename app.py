@@ -26,7 +26,7 @@ def main():
 
   pf = PathfinderGrid(rows=ROWS, cols=COLS)
 
-  # Начальная и конечная точки
+  
   start = (2, 2)
   end = (ROWS - 3, COLS - 3)
 
@@ -42,9 +42,9 @@ def main():
         sys.exit()
 
       elif event.type == pygame.MOUSEBUTTONDOWN:
-        if event.button == 1:  # ЛКМ — рисуем стены
+        if event.button == 1:  
           drawing = True
-        elif event.button == 3:  # ПКМ — стираем стены
+        elif event.button == 3:  
           clearing = True
 
       elif event.type == pygame.MOUSEBUTTONUP:
@@ -52,7 +52,7 @@ def main():
           drawing = False
         elif event.button == 3:
           clearing = False
-        # Пересчитываем путь сразу как отпустили мышь (без зависаний во время рисования)
+        
         path, visited = pf.solve_astar(start, end)
 
       elif event.type == pygame.MOUSEMOTION:
@@ -64,10 +64,10 @@ def main():
             if (r, c) != start and (r, c) != end:
               pf.grid[r, c] = 1 if drawing else 0
 
-    # Отрисовка
+   
     screen.fill(BG_COLOR)
 
-    # Рисуем сетку и стены
+    
     for r in range(ROWS):
       for c in range(COLS):
         rect = pygame.Rect(c * CELL_W, r * CELL_H, CELL_W - 1, CELL_H - 1)
@@ -76,7 +76,7 @@ def main():
         else:
           pygame.draw.rect(screen, GRID_COLOR, rect)
 
-    # Рисуем посещенные клетки
+    
     for r, c in visited:
       if (r, c) != start and (r, c) != end:
         rect = pygame.Rect(
@@ -84,7 +84,7 @@ def main():
         )
         pygame.draw.rect(screen, (30, 80, 120), rect, border_radius=2)
 
-    # Рисуем найденный оптимальный путь
+   
     for r, c in path:
       if (r, c) != start and (r, c) != end:
         rect = pygame.Rect(
@@ -92,7 +92,7 @@ def main():
         )
         pygame.draw.rect(screen, PATH_COLOR, rect, border_radius=4)
 
-    # Стартовая и конечная точки
+   
     start_rect = pygame.Rect(
         start[1] * CELL_W, start[0] * CELL_H, CELL_W - 1, CELL_H - 1
     )
